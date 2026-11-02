@@ -28,9 +28,11 @@ partial class Form1
     /// </summary>
     private void InitializeComponent()
     {
+        components = new System.ComponentModel.Container();
         pbBird = new PictureBox();
         pbGround = new PictureBox();
         lblScore = new Label();
+        gameTimer = new System.Windows.Forms.Timer(components);
         ((System.ComponentModel.ISupportInitialize)pbBird).BeginInit();
         ((System.ComponentModel.ISupportInitialize)pbGround).BeginInit();
         SuspendLayout();
@@ -65,6 +67,11 @@ partial class Form1
         lblScore.TabIndex = 2;
         lblScore.Text = "Skor: 0";
         //
+        // gameTimer
+        //
+        gameTimer.Interval = 20;
+        gameTimer.Tick += gameTimer_Tick;
+        //
         // Form1
         //
         AutoScaleDimensions = new SizeF(7F, 15F);
@@ -90,4 +97,5 @@ partial class Form1
     private PictureBox pbBird;
     private PictureBox pbGround;
     private Label lblScore;
+    private System.Windows.Forms.Timer gameTimer;
 }
