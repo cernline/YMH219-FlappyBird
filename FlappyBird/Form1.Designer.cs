@@ -28,11 +28,66 @@ partial class Form1
     /// </summary>
     private void InitializeComponent()
     {
-        this.components = new System.ComponentModel.Container();
-        this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-        this.ClientSize = new System.Drawing.Size(800, 450);
-        this.Text = "Form1";
+        pbBird = new PictureBox();
+        pbGround = new PictureBox();
+        lblScore = new Label();
+        ((System.ComponentModel.ISupportInitialize)pbBird).BeginInit();
+        ((System.ComponentModel.ISupportInitialize)pbGround).BeginInit();
+        SuspendLayout();
+        //
+        // pbBird
+        //
+        pbBird.BackColor = Color.Gold;
+        pbBird.Location = new Point(80, 250);
+        pbBird.Name = "pbBird";
+        pbBird.Size = new Size(34, 26);
+        pbBird.TabIndex = 0;
+        pbBird.TabStop = false;
+        //
+        // pbGround
+        //
+        pbGround.BackColor = Color.SaddleBrown;
+        pbGround.Location = new Point(0, 540);
+        pbGround.Name = "pbGround";
+        pbGround.Size = new Size(400, 60);
+        pbGround.TabIndex = 1;
+        pbGround.TabStop = false;
+        //
+        // lblScore
+        //
+        lblScore.AutoSize = true;
+        lblScore.BackColor = Color.Transparent;
+        lblScore.Font = new Font("Segoe UI", 14F, FontStyle.Bold);
+        lblScore.ForeColor = Color.White;
+        lblScore.Location = new Point(12, 9);
+        lblScore.Name = "lblScore";
+        lblScore.Size = new Size(84, 25);
+        lblScore.TabIndex = 2;
+        lblScore.Text = "Skor: 0";
+        //
+        // Form1
+        //
+        AutoScaleDimensions = new SizeF(7F, 15F);
+        AutoScaleMode = AutoScaleMode.Font;
+        BackColor = Color.SkyBlue;
+        ClientSize = new Size(400, 600);
+        Controls.Add(lblScore);
+        Controls.Add(pbGround);
+        Controls.Add(pbBird);
+        FormBorderStyle = FormBorderStyle.FixedSingle;
+        MaximizeBox = false;
+        Name = "Form1";
+        StartPosition = FormStartPosition.CenterScreen;
+        Text = "Flappy Bird";
+        ((System.ComponentModel.ISupportInitialize)pbBird).EndInit();
+        ((System.ComponentModel.ISupportInitialize)pbGround).EndInit();
+        ResumeLayout(false);
+        PerformLayout();
     }
 
     #endregion
+
+    private PictureBox pbBird;
+    private PictureBox pbGround;
+    private Label lblScore;
 }
