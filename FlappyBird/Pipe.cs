@@ -19,6 +19,11 @@ public class Pipe
         get { return top.Right; }
     }
 
+    public bool Hits(Rectangle rect)
+    {
+        return top.Bounds.IntersectsWith(rect) || bottom.Bounds.IntersectsWith(rect);
+    }
+
     public void Update()
     {
         top.Left -= Speed;

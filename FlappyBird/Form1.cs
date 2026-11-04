@@ -5,6 +5,7 @@ public partial class Form1 : Form
     private readonly Bird bird;
     private readonly Pipe[] pipes;
     private readonly Random random = new Random();
+    private bool isGameOver;
 
     public Form1()
     {
@@ -31,12 +32,31 @@ public partial class Form1 : Form
                 int gapTop = random.Next(60, 330);
                 pipe.Reset(ClientSize.Width, gapTop, pbGround.Top);
             }
+
+            if (pipe.Hits(bird.Bounds))
+            {
+                GameOver();
+                return;
+            }
         }
+
+        if (bird.Bounds.IntersectsWith(pbGround.Bounds))
+        {
+            GameOver();
+        }
+    }
+
+    private void GameOver()
+    {
+        gameTimer.Stop();
+        isGameOver = true;
+        lblGameOver.Visible = true;
+        lblGameOver.BringToFront();
     }
 
     private void Form1_KeyDown(object? sender, KeyEventArgs e)
     {
-        if (e.KeyCode == Keys.Space)
+        if (e.KeyCode == Keys.Space && !isGameOver)
         {
             bird.Jump();
             e.SuppressKeyPress = true;

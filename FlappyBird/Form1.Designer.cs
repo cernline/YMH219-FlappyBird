@@ -37,6 +37,7 @@ partial class Form1
         pbPipeBottom1 = new PictureBox();
         pbPipeTop2 = new PictureBox();
         pbPipeBottom2 = new PictureBox();
+        lblGameOver = new Label();
         ((System.ComponentModel.ISupportInitialize)pbBird).BeginInit();
         ((System.ComponentModel.ISupportInitialize)pbGround).BeginInit();
         ((System.ComponentModel.ISupportInitialize)pbPipeTop1).BeginInit();
@@ -116,12 +117,26 @@ partial class Form1
         pbPipeBottom2.TabIndex = 6;
         pbPipeBottom2.TabStop = false;
         //
+        // lblGameOver
+        //
+        lblGameOver.BackColor = Color.Transparent;
+        lblGameOver.Font = new Font("Segoe UI", 24F, FontStyle.Bold);
+        lblGameOver.ForeColor = Color.DarkRed;
+        lblGameOver.Location = new Point(0, 200);
+        lblGameOver.Name = "lblGameOver";
+        lblGameOver.Size = new Size(400, 50);
+        lblGameOver.TabIndex = 7;
+        lblGameOver.Text = "Oyun Bitti";
+        lblGameOver.TextAlign = ContentAlignment.MiddleCenter;
+        lblGameOver.Visible = false;
+        //
         // Form1
         //
         AutoScaleDimensions = new SizeF(7F, 15F);
         AutoScaleMode = AutoScaleMode.Font;
         BackColor = Color.SkyBlue;
         ClientSize = new Size(400, 600);
+        Controls.Add(lblGameOver);
         Controls.Add(lblScore);
         Controls.Add(pbGround);
         Controls.Add(pbBird);
@@ -156,4 +171,5 @@ partial class Form1
     private PictureBox pbPipeBottom1;
     private PictureBox pbPipeTop2;
     private PictureBox pbPipeBottom2;
+    private Label lblGameOver;
 }
