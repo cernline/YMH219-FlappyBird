@@ -38,6 +38,7 @@ partial class Form1
         pbPipeTop2 = new PictureBox();
         pbPipeBottom2 = new PictureBox();
         lblGameOver = new Label();
+        btnRestart = new Button();
         ((System.ComponentModel.ISupportInitialize)pbBird).BeginInit();
         ((System.ComponentModel.ISupportInitialize)pbGround).BeginInit();
         ((System.ComponentModel.ISupportInitialize)pbPipeTop1).BeginInit();
@@ -130,12 +131,25 @@ partial class Form1
         lblGameOver.TextAlign = ContentAlignment.MiddleCenter;
         lblGameOver.Visible = false;
         //
+        // btnRestart
+        //
+        btnRestart.Font = new Font("Segoe UI", 11F);
+        btnRestart.Location = new Point(130, 260);
+        btnRestart.Name = "btnRestart";
+        btnRestart.Size = new Size(140, 36);
+        btnRestart.TabIndex = 8;
+        btnRestart.Text = "Yeniden Başlat";
+        btnRestart.UseVisualStyleBackColor = true;
+        btnRestart.Visible = false;
+        btnRestart.Click += btnRestart_Click;
+        //
         // Form1
         //
         AutoScaleDimensions = new SizeF(7F, 15F);
         AutoScaleMode = AutoScaleMode.Font;
         BackColor = Color.SkyBlue;
         ClientSize = new Size(400, 600);
+        Controls.Add(btnRestart);
         Controls.Add(lblGameOver);
         Controls.Add(lblScore);
         Controls.Add(pbGround);
@@ -172,4 +186,5 @@ partial class Form1
     private PictureBox pbPipeTop2;
     private PictureBox pbPipeBottom2;
     private Label lblGameOver;
+    private Button btnRestart;
 }

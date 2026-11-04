@@ -16,6 +16,19 @@ public partial class Form1 : Form
             new Pipe(pbPipeTop1, pbPipeBottom1),
             new Pipe(pbPipeTop2, pbPipeBottom2)
         };
+        StartGame();
+    }
+
+    private void StartGame()
+    {
+        state.Reset();
+        bird.Reset(250);
+        pipes[0].Reset(ClientSize.Width, random.Next(60, 330), pbGround.Top);
+        pipes[1].Reset(ClientSize.Width + 230, random.Next(60, 330), pbGround.Top);
+
+        lblScore.Text = "Skor: 0";
+        lblGameOver.Visible = false;
+        btnRestart.Visible = false;
         gameTimer.Start();
     }
 
@@ -60,6 +73,13 @@ public partial class Form1 : Form
         state.EndGame();
         lblGameOver.Visible = true;
         lblGameOver.BringToFront();
+        btnRestart.Visible = true;
+        btnRestart.BringToFront();
+    }
+
+    private void btnRestart_Click(object? sender, EventArgs e)
+    {
+        StartGame();
     }
 
     private void Form1_KeyDown(object? sender, KeyEventArgs e)
@@ -67,6 +87,11 @@ public partial class Form1 : Form
         if (e.KeyCode == Keys.Space && !state.IsGameOver)
         {
             bird.Jump();
+            e.SuppressKeyPress = true;
+        }
+        else if (e.KeyCode == Keys.Enter && state.IsGameOver)
+        {
+            StartGame();
             e.SuppressKeyPress = true;
         }
     }
