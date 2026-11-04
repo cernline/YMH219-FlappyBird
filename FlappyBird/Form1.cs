@@ -4,6 +4,7 @@ public partial class Form1 : Form
 {
     private readonly Bird bird;
     private readonly Pipe[] pipes;
+    private readonly Random random = new Random();
 
     public Form1()
     {
@@ -24,6 +25,12 @@ public partial class Form1 : Form
         foreach (Pipe pipe in pipes)
         {
             pipe.Update();
+
+            if (pipe.Right < 0)
+            {
+                int gapTop = random.Next(60, 330);
+                pipe.Reset(ClientSize.Width, gapTop, pbGround.Top);
+            }
         }
     }
 

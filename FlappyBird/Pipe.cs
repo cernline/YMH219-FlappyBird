@@ -6,6 +6,7 @@ public class Pipe
     private readonly PictureBox bottom;
 
     public int Speed { get; set; } = 4;
+    public int Gap { get; set; } = 150;
 
     public Pipe(PictureBox top, PictureBox bottom)
     {
@@ -13,9 +14,24 @@ public class Pipe
         this.bottom = bottom;
     }
 
+    public int Right
+    {
+        get { return top.Right; }
+    }
+
     public void Update()
     {
         top.Left -= Speed;
         bottom.Left -= Speed;
+    }
+
+    public void Reset(int left, int gapTop, int groundTop)
+    {
+        top.Left = left;
+        top.Height = gapTop;
+
+        bottom.Left = left;
+        bottom.Top = gapTop + Gap;
+        bottom.Height = groundTop - bottom.Top;
     }
 }
