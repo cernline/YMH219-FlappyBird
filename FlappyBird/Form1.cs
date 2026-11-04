@@ -6,6 +6,7 @@ public partial class Form1 : Form
     private readonly Pipe[] pipes;
     private readonly Random random = new Random();
     private bool isGameOver;
+    private int score;
 
     public Form1()
     {
@@ -31,6 +32,13 @@ public partial class Form1 : Form
             {
                 int gapTop = random.Next(60, 330);
                 pipe.Reset(ClientSize.Width, gapTop, pbGround.Top);
+            }
+
+            if (!pipe.Passed && pipe.Right < bird.Bounds.Left)
+            {
+                pipe.Passed = true;
+                score++;
+                lblScore.Text = "Skor: " + score;
             }
 
             if (pipe.Hits(bird.Bounds))

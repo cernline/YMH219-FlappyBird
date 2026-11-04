@@ -7,6 +7,7 @@ public class Pipe
 
     public int Speed { get; set; } = 4;
     public int Gap { get; set; } = 150;
+    public bool Passed { get; set; }
 
     public Pipe(PictureBox top, PictureBox bottom)
     {
@@ -38,5 +39,6 @@ public class Pipe
         bottom.Left = left;
         bottom.Top = gapTop + Gap;
         bottom.Height = groundTop - bottom.Top;
+        Passed = false;
     }
 }
