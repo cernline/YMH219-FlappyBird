@@ -15,4 +15,13 @@ public partial class Form1 : Form
     {
         bird.Update();
     }
+
+    private void Form1_KeyDown(object? sender, KeyEventArgs e)
+    {
+        if (e.KeyCode == Keys.Space)
+        {
+            bird.Jump();
+            e.SuppressKeyPress = true;
+        }
+    }
 }

@@ -82,10 +82,12 @@ partial class Form1
         Controls.Add(pbGround);
         Controls.Add(pbBird);
         FormBorderStyle = FormBorderStyle.FixedSingle;
+        KeyPreview = true;
         MaximizeBox = false;
         Name = "Form1";
         StartPosition = FormStartPosition.CenterScreen;
         Text = "Flappy Bird";
+        KeyDown += Form1_KeyDown;
         ((System.ComponentModel.ISupportInitialize)pbBird).EndInit();
         ((System.ComponentModel.ISupportInitialize)pbGround).EndInit();
         ResumeLayout(false);
