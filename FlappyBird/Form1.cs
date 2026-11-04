@@ -3,17 +3,28 @@ namespace FlappyBird;
 public partial class Form1 : Form
 {
     private readonly Bird bird;
+    private readonly Pipe[] pipes;
 
     public Form1()
     {
         InitializeComponent();
         bird = new Bird(pbBird);
+        pipes = new Pipe[]
+        {
+            new Pipe(pbPipeTop1, pbPipeBottom1),
+            new Pipe(pbPipeTop2, pbPipeBottom2)
+        };
         gameTimer.Start();
     }
 
     private void gameTimer_Tick(object? sender, EventArgs e)
     {
         bird.Update();
+
+        foreach (Pipe pipe in pipes)
+        {
+            pipe.Update();
+        }
     }
 
     private void Form1_KeyDown(object? sender, KeyEventArgs e)

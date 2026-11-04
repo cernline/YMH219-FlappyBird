@@ -33,8 +33,16 @@ partial class Form1
         pbGround = new PictureBox();
         lblScore = new Label();
         gameTimer = new System.Windows.Forms.Timer(components);
+        pbPipeTop1 = new PictureBox();
+        pbPipeBottom1 = new PictureBox();
+        pbPipeTop2 = new PictureBox();
+        pbPipeBottom2 = new PictureBox();
         ((System.ComponentModel.ISupportInitialize)pbBird).BeginInit();
         ((System.ComponentModel.ISupportInitialize)pbGround).BeginInit();
+        ((System.ComponentModel.ISupportInitialize)pbPipeTop1).BeginInit();
+        ((System.ComponentModel.ISupportInitialize)pbPipeBottom1).BeginInit();
+        ((System.ComponentModel.ISupportInitialize)pbPipeTop2).BeginInit();
+        ((System.ComponentModel.ISupportInitialize)pbPipeBottom2).BeginInit();
         SuspendLayout();
         //
         // pbBird
@@ -72,6 +80,42 @@ partial class Form1
         gameTimer.Interval = 20;
         gameTimer.Tick += gameTimer_Tick;
         //
+        // pbPipeTop1
+        //
+        pbPipeTop1.BackColor = Color.ForestGreen;
+        pbPipeTop1.Location = new Point(400, 0);
+        pbPipeTop1.Name = "pbPipeTop1";
+        pbPipeTop1.Size = new Size(60, 180);
+        pbPipeTop1.TabIndex = 3;
+        pbPipeTop1.TabStop = false;
+        //
+        // pbPipeBottom1
+        //
+        pbPipeBottom1.BackColor = Color.ForestGreen;
+        pbPipeBottom1.Location = new Point(400, 330);
+        pbPipeBottom1.Name = "pbPipeBottom1";
+        pbPipeBottom1.Size = new Size(60, 210);
+        pbPipeBottom1.TabIndex = 4;
+        pbPipeBottom1.TabStop = false;
+        //
+        // pbPipeTop2
+        //
+        pbPipeTop2.BackColor = Color.ForestGreen;
+        pbPipeTop2.Location = new Point(630, 0);
+        pbPipeTop2.Name = "pbPipeTop2";
+        pbPipeTop2.Size = new Size(60, 250);
+        pbPipeTop2.TabIndex = 5;
+        pbPipeTop2.TabStop = false;
+        //
+        // pbPipeBottom2
+        //
+        pbPipeBottom2.BackColor = Color.ForestGreen;
+        pbPipeBottom2.Location = new Point(630, 400);
+        pbPipeBottom2.Name = "pbPipeBottom2";
+        pbPipeBottom2.Size = new Size(60, 140);
+        pbPipeBottom2.TabIndex = 6;
+        pbPipeBottom2.TabStop = false;
+        //
         // Form1
         //
         AutoScaleDimensions = new SizeF(7F, 15F);
@@ -81,6 +125,10 @@ partial class Form1
         Controls.Add(lblScore);
         Controls.Add(pbGround);
         Controls.Add(pbBird);
+        Controls.Add(pbPipeTop1);
+        Controls.Add(pbPipeBottom1);
+        Controls.Add(pbPipeTop2);
+        Controls.Add(pbPipeBottom2);
         FormBorderStyle = FormBorderStyle.FixedSingle;
         KeyPreview = true;
         MaximizeBox = false;
@@ -90,6 +138,10 @@ partial class Form1
         KeyDown += Form1_KeyDown;
         ((System.ComponentModel.ISupportInitialize)pbBird).EndInit();
         ((System.ComponentModel.ISupportInitialize)pbGround).EndInit();
+        ((System.ComponentModel.ISupportInitialize)pbPipeTop1).EndInit();
+        ((System.ComponentModel.ISupportInitialize)pbPipeBottom1).EndInit();
+        ((System.ComponentModel.ISupportInitialize)pbPipeTop2).EndInit();
+        ((System.ComponentModel.ISupportInitialize)pbPipeBottom2).EndInit();
         ResumeLayout(false);
         PerformLayout();
     }
@@ -100,4 +152,8 @@ partial class Form1
     private PictureBox pbGround;
     private Label lblScore;
     private System.Windows.Forms.Timer gameTimer;
+    private PictureBox pbPipeTop1;
+    private PictureBox pbPipeBottom1;
+    private PictureBox pbPipeTop2;
+    private PictureBox pbPipeBottom2;
 }
