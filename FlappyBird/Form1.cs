@@ -22,7 +22,7 @@ public partial class Form1 : Form
         {
             state.LoadBestScore(bestScorePath);
         }
-        catch (IOException)
+        catch (Exception)
         {
         }
         lblBest.Text = "Rekor: " + state.BestScore;
@@ -88,7 +88,7 @@ public partial class Form1 : Form
         {
             state.SaveBestScore(bestScorePath);
         }
-        catch (IOException ex)
+        catch (Exception ex)
         {
             MessageBox.Show("Rekor kaydedilemedi: " + ex.Message);
         }
