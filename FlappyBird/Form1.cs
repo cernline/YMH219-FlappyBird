@@ -5,8 +5,7 @@ public partial class Form1 : Form
     private readonly Bird bird;
     private readonly Pipe[] pipes;
     private readonly Random random = new Random();
-    private bool isGameOver;
-    private int score;
+    private readonly GameState state = new GameState();
 
     public Form1()
     {
@@ -26,6 +25,7 @@ public partial class Form1 : Form
 
         foreach (Pipe pipe in pipes)
         {
+            pipe.Speed = state.Speed;
             pipe.Update();
 
             if (pipe.Right < 0)
@@ -37,8 +37,8 @@ public partial class Form1 : Form
             if (!pipe.Passed && pipe.Right < bird.Bounds.Left)
             {
                 pipe.Passed = true;
-                score++;
-                lblScore.Text = "Skor: " + score;
+                state.AddPoint();
+                lblScore.Text = "Skor: " + state.Score;
             }
 
             if (pipe.Hits(bird.Bounds))
@@ -57,14 +57,14 @@ public partial class Form1 : Form
     private void GameOver()
     {
         gameTimer.Stop();
-        isGameOver = true;
+        state.EndGame();
         lblGameOver.Visible = true;
         lblGameOver.BringToFront();
     }
 
     private void Form1_KeyDown(object? sender, KeyEventArgs e)
     {
-        if (e.KeyCode == Keys.Space && !isGameOver)
+        if (e.KeyCode == Keys.Space && !state.IsGameOver)
         {
             bird.Jump();
             e.SuppressKeyPress = true;
