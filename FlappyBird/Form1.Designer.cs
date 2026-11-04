@@ -133,12 +133,12 @@ partial class Form1
         //
         // lblGameOver
         //
-        lblGameOver.BackColor = Color.Transparent;
+        lblGameOver.BackColor = Color.White;
         lblGameOver.Font = new Font("Segoe UI", 24F, FontStyle.Bold);
         lblGameOver.ForeColor = Color.DarkRed;
-        lblGameOver.Location = new Point(0, 200);
+        lblGameOver.Location = new Point(100, 200);
         lblGameOver.Name = "lblGameOver";
-        lblGameOver.Size = new Size(400, 50);
+        lblGameOver.Size = new Size(200, 50);
         lblGameOver.TabIndex = 7;
         lblGameOver.Text = "Oyun Bitti";
         lblGameOver.TextAlign = ContentAlignment.MiddleCenter;
