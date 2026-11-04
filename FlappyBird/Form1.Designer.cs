@@ -32,6 +32,7 @@ partial class Form1
         pbBird = new PictureBox();
         pbGround = new PictureBox();
         lblScore = new Label();
+        lblBest = new Label();
         gameTimer = new System.Windows.Forms.Timer(components);
         pbPipeTop1 = new PictureBox();
         pbPipeBottom1 = new PictureBox();
@@ -76,6 +77,18 @@ partial class Form1
         lblScore.Size = new Size(84, 25);
         lblScore.TabIndex = 2;
         lblScore.Text = "Skor: 0";
+        //
+        // lblBest
+        //
+        lblBest.AutoSize = true;
+        lblBest.BackColor = Color.Transparent;
+        lblBest.Font = new Font("Segoe UI", 14F, FontStyle.Bold);
+        lblBest.ForeColor = Color.White;
+        lblBest.Location = new Point(270, 9);
+        lblBest.Name = "lblBest";
+        lblBest.Size = new Size(94, 25);
+        lblBest.TabIndex = 9;
+        lblBest.Text = "Rekor: 0";
         //
         // gameTimer
         //
@@ -152,6 +165,7 @@ partial class Form1
         Controls.Add(btnRestart);
         Controls.Add(lblGameOver);
         Controls.Add(lblScore);
+        Controls.Add(lblBest);
         Controls.Add(pbGround);
         Controls.Add(pbBird);
         Controls.Add(pbPipeTop1);
@@ -180,6 +194,7 @@ partial class Form1
     private PictureBox pbBird;
     private PictureBox pbGround;
     private Label lblScore;
+    private Label lblBest;
     private System.Windows.Forms.Timer gameTimer;
     private PictureBox pbPipeTop1;
     private PictureBox pbPipeBottom1;

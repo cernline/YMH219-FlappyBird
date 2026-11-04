@@ -6,6 +6,7 @@ public partial class Form1 : Form
     private readonly Pipe[] pipes;
     private readonly Random random = new Random();
     private readonly GameState state = new GameState();
+    private readonly string bestScorePath = Path.Combine(Application.StartupPath, "rekor.txt");
 
     public Form1()
     {
@@ -16,6 +17,16 @@ public partial class Form1 : Form
             new Pipe(pbPipeTop1, pbPipeBottom1),
             new Pipe(pbPipeTop2, pbPipeBottom2)
         };
+
+        try
+        {
+            state.LoadBestScore(bestScorePath);
+        }
+        catch (IOException)
+        {
+        }
+        lblBest.Text = "Rekor: " + state.BestScore;
+
         StartGame();
     }
 
@@ -71,6 +82,17 @@ public partial class Form1 : Form
     {
         gameTimer.Stop();
         state.EndGame();
+        lblBest.Text = "Rekor: " + state.BestScore;
+
+        try
+        {
+            state.SaveBestScore(bestScorePath);
+        }
+        catch (IOException ex)
+        {
+            MessageBox.Show("Rekor kaydedilemedi: " + ex.Message);
+        }
+
         lblGameOver.Visible = true;
         lblGameOver.BringToFront();
         btnRestart.Visible = true;
